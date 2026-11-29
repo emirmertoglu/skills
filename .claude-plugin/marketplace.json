@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "emir-skills",
+  "description": "Emir'in kisisel proje yasam dongusu skill'leri",
+  "owner": {
+    "name": "Emir Mertoğlu"
+  },
+  "plugins": [
+    {
+      "name": "emir-skills",
+      "source": "./",
+      "description": "PRD, issue, grill-me, TDD, code review, sadelestirme, commit-push-pr ve skill yazma",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}
