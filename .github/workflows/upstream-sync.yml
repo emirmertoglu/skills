@@ -1,0 +1,31 @@
+# mehmetpekcan/skills'teki degisiklikleri her gun bu fork'un master'ina birlestirir.
+# Cakisma olursa is basarisiz olur ve GitHub e-posta atar; o zaman elle birlestirilir.
+name: upstream-sync
+
+on:
+  schedule:
+    - cron: "0 5 * * *" # her gun 08:00 Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: upstream'i birlestir
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/mehmetpekcan/skills.git
+          git fetch upstream master
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "yeni degisiklik yok"
+            exit 0
+          fi
+          git merge --no-edit upstream/master
+          git push origin HEAD:master
